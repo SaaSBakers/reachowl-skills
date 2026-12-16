@@ -8,6 +8,7 @@
     "url": "https://reachowl.com"
   },
   "homepage": "https://reachowl.com",
+  "privacyPolicyUrl": "https://reachowl.com/privacy-policy",
   "repository": "https://github.com/SaaSBakers/reachowl-skills",
   "license": "MIT",
   "keywords": [
