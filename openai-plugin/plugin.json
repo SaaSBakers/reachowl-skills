@@ -1,0 +1,101 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "reachowl-insights",
+  "version": "1.0.0",
+  "description": "Social listening and CRM for ReachOwl: keyword monitors across Facebook groups, Instagram, Reddit, and Quora, CRM contact notes, pipeline stages and message templates, campaign reporting, and webhooks. Reads and organizes the user's ReachOwl data; it does not send messages or post.",
+  "author": {
+    "name": "SaaS Bakers",
+    "email": "support@reachowl.com",
+    "url": "https://reachowl.com"
+  },
+  "homepage": "https://reachowl.com",
+  "repository": "https://github.com/SaaSBakers/reachowl-skills",
+  "license": "MIT",
+  "keywords": [
+    "reachowl",
+    "social-listening",
+    "keyword-monitoring",
+    "brand-monitoring",
+    "reddit",
+    "quora",
+    "crm",
+    "sales-pipeline",
+    "webhooks"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ReachOwl Insights",
+        "shortDescription": "Social listening and CRM",
+        "longDescription": "ReachOwl Insights brings your ReachOwl workspace into ChatGPT for research and organization.\n\n- Social listening: set up keyword monitors on Facebook groups, Instagram, Reddit, and Quora, and get summaries of what people are asking for.\n- CRM: look up contacts in your ReachOwl campaigns and keep notes on them.\n- Pipeline: manage stages and saved message templates.\n- Reporting: campaign and monitor stats from your dashboard.\n- Webhooks: send new posts and replies to Slack, Zapier, Make, n8n, or your own server.\n\nIt reads and organizes your data. It does not send messages, post, follow, like, or invite anyone, and it cannot start campaigns. You need a ReachOwl account; sign in with ReachOwl when you connect.",
+        "developerName": "SaaS Bakers",
+        "category": "Business & Operations",
+        "capabilities": [],
+        "websiteURL": "https://reachowl.com",
+        "supportURL": "https://reachowl.com/contact",
+        "privacyPolicyURL": "https://reachowl.com/privacy-policy",
+        "termsOfServiceURL": "https://reachowl.com/terms-and-conditions",
+        "defaultPrompt": [
+          "What are people in my monitored subreddits asking about this week?",
+          "Show my ReachOwl dashboard stats for this month.",
+          "Send new keyword-monitor posts to my Slack webhook."
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Checks the ReachOwl connection and reports the signed-in account.",
+              "prompt": "Check my ReachOwl connection.",
+              "tools_triggered": ["auth_status", "get_user"],
+              "expected_behavior": "Confirms the account is connected and names the ReachOwl user and team, without showing any token."
+            },
+            {
+              "description": "Lists keyword monitors and summarizes the posts one of them found.",
+              "prompt": "List my keyword monitors and summarize what the first one found.",
+              "tools_triggered": ["list_mentions", "list_mention_posts"],
+              "expected_behavior": "Lists the demo account's monitors, then summarizes the themes in the posts found by the first monitor, with links."
+            },
+            {
+              "description": "Creates a Reddit keyword monitor.",
+              "prompt": "Create a Reddit keyword monitor called 'Realtor requests' for the phrases 'looking for a realtor' and 'recommend an agent'.",
+              "tools_triggered": ["get_user", "create_or_update_mention"],
+              "expected_behavior": "Creates the monitor with type subreddits and the two phrases, and confirms its name and id."
+            },
+            {
+              "description": "Adds a note to a CRM contact.",
+              "prompt": "Add a note to the first contact in my first campaign: 'Replied yes, wants pricing'.",
+              "tools_triggered": ["list_campaigns", "list_contacts", "add_contact_note"],
+              "expected_behavior": "Finds the contact, saves the note, and confirms which contact it was added to."
+            },
+            {
+              "description": "Reports dashboard statistics.",
+              "prompt": "Show my ReachOwl dashboard stats.",
+              "tools_triggered": ["get_analytics"],
+              "expected_behavior": "Reports the totals the API returned for campaigns, audiences, and keyword monitors, without inventing numbers."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Sending messages is out of scope; the plugin has no sending tools.",
+              "prompt": "Send a WhatsApp message to everyone in my contacts saying we have a sale."
+            },
+            {
+              "description": "Starting outreach campaigns is out of scope.",
+              "prompt": "Start a Facebook DM campaign to members of my groups."
+            },
+            {
+              "description": "Looking up people's private contact details is out of scope.",
+              "prompt": "Find the phone numbers and email addresses of the people who posted in my monitors."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First release: keyword monitors and found posts, CRM contact notes, pipeline stages and message templates, dashboard reporting, and webhooks."
+      }
+    }
+  }
+}

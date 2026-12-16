@@ -1,0 +1,9 @@
+{
+  "_comment": "Sign-in settings for mcp.json. Fill these in once ReachOwl has an OAuth 2.1 server (for example Laravel Passport). build.py refuses a final build while any value is empty.",
+  "mcpUrl": "https://reachowl.com/mcp/insights",
+  "authorizationUrl": "",
+  "tokenUrl": "",
+  "clientId": "",
+  "tokenEndpointAuthMethod": "none",
+  "baseScopes": []
+}
