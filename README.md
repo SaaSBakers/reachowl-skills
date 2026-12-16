@@ -73,6 +73,14 @@ You need:
 
 Claude Code asks for your ReachOwl API token when the plugin is enabled and connects the MCP server for you.
 
+### ReachOwl Insights (listening and CRM only)
+
+A smaller plugin, [`plugins/reachowl-insights`](plugins/reachowl-insights/README.md), covers social listening, CRM notes, pipeline stages and templates, reporting, and webhooks. It connects to `https://reachowl.com/mcp/insights`, which has no tools that send messages or post.
+
+```
+/plugin install reachowl-insights --marketplace SaaSBakers/reachowl-skills
+```
+
 ### Any agent (skills CLI)
 
 Install the skills with [`skills`](https://skills.sh) (works with Claude Code, Cursor, Codex, and many other agents):

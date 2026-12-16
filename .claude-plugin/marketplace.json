@@ -10,6 +10,12 @@
       "source": "./",
       "description": "Facebook, Instagram, and WhatsApp marketing automation: social listening, signal-based outreach, cold DM and WhatsApp campaigns, Facebook group posting, comment-to-DM automations, Instagram growth, and lead finding.",
       "category": "marketing"
+    },
+    {
+      "name": "reachowl-insights",
+      "source": "./plugins/reachowl-insights",
+      "description": "Social listening and CRM for ReachOwl: keyword monitors, contact notes, pipeline stages and templates, reporting, and webhooks. Reads and organizes; does not send or post.",
+      "category": "productivity"
     }
   ]
 }

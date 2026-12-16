@@ -1,0 +1,43 @@
+{
+  "name": "reachowl-insights",
+  "displayName": "ReachOwl Insights",
+  "version": "1.0.0",
+  "description": "Social listening and CRM for ReachOwl: keyword monitors across Facebook groups, Instagram, Reddit, and Quora, CRM contact notes, pipeline stages and templates, campaign reporting, and webhooks. Reads and organizes; it does not send messages or post.",
+  "author": {
+    "name": "ReachOwl",
+    "url": "https://reachowl.com"
+  },
+  "homepage": "https://reachowl.com",
+  "privacyPolicyUrl": "https://reachowl.com/privacy-policy",
+  "repository": "https://github.com/SaaSBakers/reachowl-skills",
+  "license": "MIT",
+  "keywords": [
+    "reachowl",
+    "social-listening",
+    "keyword-monitoring",
+    "brand-monitoring",
+    "reddit",
+    "quora",
+    "crm",
+    "sales-pipeline",
+    "webhooks",
+    "mcp"
+  ],
+  "userConfig": {
+    "reachowl_token": {
+      "type": "string",
+      "title": "ReachOwl API token",
+      "description": "Your ReachOwl API token (looks like 123|abc…). Find it in the ReachOwl web app under ReachOwl MCP Tool. Leave empty to paste it in chat later.",
+      "sensitive": true
+    }
+  },
+  "mcpServers": {
+    "reachowl-insights": {
+      "type": "http",
+      "url": "https://reachowl.com/mcp/insights",
+      "headers": {
+        "x-reachowl-token": "${user_config.reachowl_token}"
+      }
+    }
+  }
+}
