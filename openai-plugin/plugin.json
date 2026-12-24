@@ -49,31 +49,31 @@
             {
               "description": "Checks the ReachOwl connection and reports the signed-in account.",
               "prompt": "Check my ReachOwl connection.",
-              "tools_triggered": ["auth_status", "get_user"],
+              "tools_triggered": "auth_status, get_user",
               "expected_behavior": "Confirms the account is connected and names the ReachOwl user and team, without showing any token."
             },
             {
               "description": "Lists keyword monitors and summarizes the posts one of them found.",
               "prompt": "List my keyword monitors and summarize what the first one found.",
-              "tools_triggered": ["list_mentions", "list_mention_posts"],
+              "tools_triggered": "list_mentions, list_mention_posts",
               "expected_behavior": "Lists the demo account's monitors, then summarizes the themes in the posts found by the first monitor, with links."
             },
             {
               "description": "Creates a Reddit keyword monitor.",
               "prompt": "Create a Reddit keyword monitor called 'Realtor requests' for the phrases 'looking for a realtor' and 'recommend an agent'.",
-              "tools_triggered": ["get_user", "create_or_update_mention"],
+              "tools_triggered": "get_user, create_or_update_mention",
               "expected_behavior": "Creates the monitor with type subreddits and the two phrases, and confirms its name and id."
             },
             {
               "description": "Adds a note to a CRM contact.",
               "prompt": "Add a note to the first contact in my first campaign: 'Replied yes, wants pricing'.",
-              "tools_triggered": ["list_campaigns", "list_contacts", "add_contact_note"],
+              "tools_triggered": "list_campaigns, list_contacts, add_contact_note",
               "expected_behavior": "Finds the contact, saves the note, and confirms which contact it was added to."
             },
             {
               "description": "Reports dashboard statistics.",
               "prompt": "Show my ReachOwl dashboard stats.",
-              "tools_triggered": ["get_analytics"],
+              "tools_triggered": "get_analytics",
               "expected_behavior": "Reports the totals the API returned for campaigns, audiences, and keyword monitors, without inventing numbers."
             }
           ],

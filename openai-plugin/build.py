@@ -71,6 +71,8 @@ def check_manifest(manifest: dict) -> None:
     for case in cases.get("positive", []):
         check(all(case.get(k) for k in ("description", "prompt", "tools_triggered", "expected_behavior")),
               f"positive test case {case.get('prompt', '?')!r}: needs description, prompt, tools_triggered, expected_behavior")
+        check(all(isinstance(case.get(k, ""), str) for k in ("description", "prompt", "tools_triggered", "expected_behavior")),
+              f"positive test case {case.get('prompt', '?')!r}: every field must be a string (tools_triggered as \"tool_a, tool_b\")")
 
 
 def mcp_json(oauth: dict, draft: bool) -> dict:
