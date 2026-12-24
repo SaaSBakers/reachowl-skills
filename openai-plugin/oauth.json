@@ -1,9 +1,9 @@
 {
-  "_comment": "Sign-in settings for mcp.json. Fill these in once ReachOwl has an OAuth 2.1 server (for example Laravel Passport). build.py refuses a final build while any value is empty.",
+  "_comment": "Sign-in settings for mcp.json. The OAuth server is built into reachowl-mcp (src/oauth.ts): it signs the user in to ReachOwl and hands ChatGPT their Sanctum token. clientId must be listed in reachowl-mcp's OAUTH_CLIENT_IDS (default: chatgpt).",
   "mcpUrl": "https://reachowl.com/mcp/insights",
-  "authorizationUrl": "",
-  "tokenUrl": "",
-  "clientId": "",
+  "authorizationUrl": "https://reachowl.com/mcp/oauth/authorize",
+  "tokenUrl": "https://reachowl.com/mcp/oauth/token",
+  "clientId": "chatgpt",
   "tokenEndpointAuthMethod": "none",
   "baseScopes": []
 }

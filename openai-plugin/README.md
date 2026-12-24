@@ -21,8 +21,8 @@ Output goes to `openai-plugin/dist/` (ignored by Git).
 
 ## Before the final build
 
-1. ReachOwl needs an OAuth 2.1 server, and `https://reachowl.com/mcp/insights` must accept its access tokens. ChatGPT doesn't accept API tokens or custom headers for public plugins.
-2. Fill in `oauth.json`: `authorizationUrl`, `tokenUrl`, and the `clientId` registered for ChatGPT. Use the redirect URL OpenAI shows when you connect the server.
+1. Sign-in is the OAuth server built into reachowl-mcp (`src/oauth.ts`, see its README). It's already filled in in `oauth.json`: `https://reachowl.com/mcp/oauth/authorize`, `https://reachowl.com/mcp/oauth/token`, client ID `chatgpt`. Deploy reachowl-mcp before uploading.
+2. The redirect URL OpenAI shows when you connect the server must be on `chatgpt.com`, `chat.openai.com` or `platform.openai.com`, or be listed in reachowl-mcp's `OAUTH_REDIRECT_URIS`.
 3. Add the demo recording URL and the reviewer login in the dashboard, not in these files.
 
 ## Upload
