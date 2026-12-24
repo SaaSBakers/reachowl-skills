@@ -1,6 +1,6 @@
 # ReachOwl Insights for ChatGPT
 
-Sources for the ChatGPT plugin ZIP. It packages the same 7 skills as [`plugins/reachowl-insights`](../plugins/reachowl-insights/README.md) and connects to `https://reachowl.com/mcp/insights`.
+Sources for the ChatGPT plugin ZIP. It packages the same 7 skills as [`plugins/reachowl-insights`](../plugins/reachowl-insights/README.md) and connects to `https://reachowl.com/mcp/chatgpt`: the same tools as the Claude plugin's `/mcp/insights`, minus `set_token` and `clear_token`, because ChatGPT signs in with OAuth.
 
 | File | Purpose |
 |------|---------|
@@ -32,4 +32,4 @@ platform.openai.com/plugins → Upload new or existing plugin → Upload plugin 
 ## Keeping it in sync
 
 - Skill changes: edit `plugins/reachowl-insights/skills/`, or the override here, then rebuild.
-- Tool annotations live in reachowl-mcp `src/annotations.ts`. Regenerate the table with `node scripts/export-annotations.mjs directory > ../reachowl-skills/openai-plugin/REVIEW-ANNOTATIONS.md` from reachowl-mcp.
+- Tool annotations live in reachowl-mcp `src/annotations.ts`. Regenerate the table with `node scripts/export-annotations.mjs chatgpt > ../reachowl-skills/openai-plugin/REVIEW-ANNOTATIONS.md` from reachowl-mcp.
